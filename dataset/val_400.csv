@@ -1,0 +1,57 @@
+﻿Text,Sentiment,Sarcasm,Language,Category,Reviewed,Group_ID,Clean_Text,Label
+المنتج جودته عالية جداً ويستاهل كل جنيه,Positive,No,Arabic,Shopping,No,G007,المنتج جودته عالية جدا ويستاهل كل جنيه,2
+سرعة في الرد واحترافية في التعامل,Positive,No,Arabic,Services,No,G010,سرعة في الرد واحترافية في التعامل,2
+القهوة مظبوطة بالمللي والحلويات طازة,Positive,No,Arabic,Food,No,G011,القهوة مظبوطة بالمللي والحلويات طازة,2
+الفندق موقعه ممتاز والإفطار متنوع ولذيذ,Positive,No,Arabic,Services,No,G019,الفندق موقعه ممتاز والافطار متنوع ولذيذ,2
+التعامل راقي جداً والموظفين بشوشين,Positive,No,Arabic,Services,No,G023,التعامل راقي جدا والموظفين بشوشين,2
+ندمت إني اشتريت منهم بجد فلوس على الأرض,Negative,No,Arabic,Shopping,No,G043,ندمت اني اشتريت منهم بجد فلوس علي الارض,0
+مفيش أي مصداقية في المواعيد,Negative,No,Arabic,Services,No,G046,مفيش اي مصداقية في المواعيد,0
+الفرع الجديد موجود في شارع التحرير جنب محطة المترو,Neutral,No,Arabic,Services,No,G057,الفرع الجديد موجود في شارع التحرير جنب محطة المترو,1
+يا سلام على السرعة رديتوا عليا بعد أسبوعين كاملين,Negative,Yes,Arabic,Services,No,G067,يا سلام علي السرعة رديتوا عليا بعد اسبوعين كاملين,0
+تحفة أوي إن الشاشة اتكسرت من أول يوم استخدام جودة عالمية,Negative,Yes,Arabic,Technology,No,G068,تحفة اوي ان الشاشة اتكسرت من اول يوم استخدام جودة عالمية,0
+يا بختي بيكم بعتولي مقاس غلط ولون غلط قمة التركيز,Negative,Yes,Arabic,Shopping,No,G074,يا بختي بيكم بعتولي مقاس غلط ولون غلط قمة التركيز,0
+حرام عليكم القهوة دي هتخليني أدمن الكافيه كل يوم,Positive,Yes,Arabic,Food,No,G083,حرام عليكم القهوة دي هتخليني ادمن الكافيه كل يوم,2
+el product quality 3alya awi w yestahel,Positive,No,Franco,Shopping,No,G007,el product quality 3alya awi w yestahel,2
+nedemt eni eshtaret menhom begad,Negative,No,Franco,Shopping,No,G043,nedemt eni eshtaret menhom begad,0
+mfeesh ay eltezam bel mawa3id,Negative,No,Franco,Services,No,G046,mfeesh ay eltezam bel mawa3id,0
+el far3 el gedid ganb ma7atet el metro,Neutral,No,Franco,Services,No,G057,el far3 el gedid ganb ma7atet el metro,1
+ya salam 3ala el sor3a radeto ba3d esbo3en,Negative,Yes,Franco,Services,No,G067,ya salam 3ala el sor3a radeto ba3d esbo3en,0
+to7fa awi en el shasha etkasaret men awel youm,Negative,Yes,Franco,Technology,No,G068,to7fa awi en el shasha etkasaret men awel youm,0
+3eb 3alekom el coffee di hat5alini admen el cafe,Positive,Yes,Franco,Food,No,G083,3eb 3alekom el coffee di hat5alini admen el cafe,2
+بعتلكم رسالة على الواتساب,Neutral,No,Arabic,Services,No,G091,بعتلكم رسالة علي الواتساب,1
+المطعم عنده منيو للأطفال كمان,Neutral,No,Arabic,Food,No,G098,المطعم عنده منيو للاطفال كمان,1
+الفندق بعيد جداً عن الوصف اللي في الإعلان,Negative,No,Arabic,Services,No,G112,الفندق بعيد جدا عن الوصف اللي في الاعلان,0
+الجزمة اتقطعت بعد أسبوعين بس من الاستخدام,Negative,No,Arabic,Shopping,No,G114,الجزمة اتقطعت بعد اسبوعين بس من الاستخدام,0
+الفاتورة جت أعلى من اللي اتفقنا عليه,Negative,No,Arabic,Services,No,G117,الفاتورة جت اعلي من اللي اتفقنا عليه,0
+الأوضة نضيفة والموظفين زي العسل والفطار تحفة,Positive,No,Arabic,Services,No,G019,الاوضة نضيفة والموظفين زي العسل والفطار تحفة,2
+الفرع الجديد واسع ومنظم والموظفين شاطرين,Positive,No,Arabic,Services,No,G133,الفرع الجديد واسع ومنظم والموظفين شاطرين,2
+مصيبة إن الدكتور شاطر كده، مش هعرف أغيره بعد كده,Positive,Yes,Arabic,Services,No,G144,مصيبة ان الدكتور شاطر كده، مش هعرف اغيره بعد كده,2
+التوصيل اتأخر شوية بس المنتج نفسه ممتاز,Positive,No,Arabic,Shopping,No,G148,التوصيل اتاخر شوية بس المنتج نفسه ممتاز,2
+الفيلم ده تحفففة ♥️,Positive,No,Arabic,Services,No,G156,الفيلم ده تحففة ♥️,2
+ba3at el talab 3ala el app men shwaya,Neutral,No,Franco,Shopping,No,G159,ba3at el talab 3ala el app men shwaya,1
+ana ba3at el sora 3ala el messenger,Neutral,No,Franco,Services,No,G091,ana ba3at el sora 3ala el messenger,1
+el shanta etfa7et men awel esbo3 w el sosta bazet,Negative,No,Franco,Shopping,No,G166,el shanta etfa7et men awel esbo3 w el sosta bazet,0
+el makan re7to wesh5a w el tarabezat msh nadefa,Negative,No,Franco,Services,No,G168,el makan re7to wesh5a w el tarabezat msh nadefa,0
+el shabaka khasmet raseedy men gher sabab,Negative,No,Franco,Services,No,G173,el shabaka khasmet raseedy men gher sabab,0
+el shanta 3amalya w el sa3r m3a2ool awi,Positive,No,Franco,Shopping,No,G180,el shanta 3amalya w el sa3r m3a2ool awi,2
+el modarres bey3red el ma3loma saha w basita,Positive,No,Franco,Services,No,G182,el modarres bey3red el ma3loma saha w basita,2
+el 7agz 3ala el mawqe3 kan sahl w sarea3,Positive,No,Franco,Services,No,G184,el 7agz 3ala el mawqe3 kan sahl w sarea3,2
+"yalla ya gama3a mashallah 3al shoghl, ghayartoli el size bel ghalat",Negative,Yes,Franco,Shopping,No,G074,"yalla ya gama3a mashallah 3al shoghl, ghayartoli el size bel ghalat",0
+a7la 7aga en el mokayef sha8al bas byetl3 hawa so5n,Negative,Yes,Franco,Services,No,G186,a7la 7aga en el mokayef sha8al bas byetl3 hawa so5n,0
+"mosiba en el doctor shater keda, msh ha3raf aghayarou b2a",Positive,Yes,Franco,Services,No,G144,"mosiba en el doctor shater keda, msh ha3raf aghayarou b2a",2
+elfilm da to7faaa awi,Positive,No,Franco,Services,No,G156,elfilm da to7faa awi,2
+moza3een 5edmet el 3omala byesma3o el moshkela w ye2felo el sekka 3shan yera7ona.,Negative,Yes,Franco,Services,No,G407,moza3een 5edmet el 3omala byesma3o el moshkela w ye2felo el sekka 3shan yera7ona.,0
+el 3aseer kan 7amed awy.,Negative,No,Franco,Food,No,G415,el 3aseer kan 7amed awy.,0
+ro7t el bank el sob7 3shan a7el moshkelet el card elly et2afal mn 8er sabab w el mowazaf 2ally el system wa2e3 w lazem arga3 bokra.,Negative,No,Franco,Services,No,G417,ro7t el bank el sob7 3shan a7el moshkelet el card elly et2afal mn 8er sabab w el mowazaf 2ally el system wa2e3 w lazem arga3 bokra.,0
+التعامل في التوكيل راقي جدا وخلصوا صيانة الجهاز في نص ساعة بس.,Positive,No,Arabic,Services,No,G435,التعامل في التوكيل راقي جدا وخلصوا صيانة الجهاز في نص ساعة بس.,2
+الأكل بارد والرز معجن.,Negative,No,Arabic,Food,No,G437,الاكل بارد والرز معجن.,0
+سعر التوصيل داخل القاهرة خمسين جنيه وللمحافظات تمانين جنيه.,Neutral,No,Arabic,Shopping,No,G444,سعر التوصيل داخل القاهرة خمسين جنيه وللمحافظات تمانين جنيه.,1
+علبة الكشري الوسط بتكفي فرد واحد وبيجي معاها صلصة ودقة وشطة منفصلين.,Neutral,No,Arabic,Food,No,G507,علبة الكشري الوسط بتكفي فرد واحد وبيجي معاها صلصة ودقة وشطة منفصلين.,1
+3elbet el koshary el wasat btekafy fard wa7ed w byegy ma3aha salsa w da2a w shata monfasleen.,Neutral,No,Franco,Food,No,G507,3elbet el koshary el wasat btekafy fard wa7ed w byegy ma3aha salsa w da2a w shata monfasleen.,1
+mesa7et el takhzeen el dakhleya 256 giga w el RAM 8 giga.,Neutral,No,Franco,Technology,No,G518,mesa7et el takhzeen el dakhleya 256 giga w el RAM 8 giga.,1
+el keyboard el mechanical soto hady w morayye7 gedan fel ketaba el keteer.,Positive,No,Franco,Technology,No,G522,el keyboard el mechanical soto hady w morayye7 gedan fel ketaba el keteer.,2
+3eib el shasha de en alwanha 7elwa ldaraget enek msh hat3raf tetfarag 3la TV 3ady tany.,Positive,Yes,Franco,Technology,No,G523,3eib el shasha de en alwanha 7elwa ldaraget enek msh hat3raf tetfarag 3la TV 3ady tany.,2
+الجهاز بيحتاج تحديث للسوفت وير أول ما تفتحه وتوصله بالإنترنت.,Neutral,No,Arabic,Technology,No,G535,الجهاز بيحتاج تحديث للسوفت وير اول ما تفتحه وتوصله بالانترنت.,1
+التطبيق بيطلب إذن الوصول للكاميرا والموقع الجغرافي عشان يشتغل.,Neutral,No,Arabic,Technology,No,G542,التطبيق بيطلب اذن الوصول للكاميرا والموقع الجغرافي عشان يشتغل.,1
+شاشة الموبايل ألوانها واضحة وزوايا الرؤية فيها مريحة للعين.,Positive,No,Arabic,Technology,No,G548,شاشة الموبايل الوانها واضحة وزوايا الرؤية فيها مريحة للعين.,2
+الحواوشي متبل صح واللحمة جواه مستوية ومش دسمة زيادة عن اللزوم.,Positive,No,Arabic,Food,No,G554,الحواوشي متبل صح واللحمة جواه مستوية ومش دسمة زيادة عن اللزوم.,2

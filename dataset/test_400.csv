@@ -1,0 +1,69 @@
+﻿Text,Sentiment,Sarcasm,Language,Category,Reviewed,Group_ID,Clean_Text,Label
+الخدمة ممتازة والناس في قمة الذوق,Positive,No,Arabic,Services,No,G006,الخدمة ممتازة والناس في قمة الذوق,2
+فريق الدعم الفني ساعدني وحل المشكلة في دقايق,Positive,No,Arabic,Services,No,G016,فريق الدعم الفني ساعدني وحل المشكلة في دقايق,2
+تجربة هكررها تاني أكيد وهنصح بيها صحابي,Positive,No,Arabic,Services,No,G017,تجربة هكررها تاني اكيد وهنصح بيها صحابي,2
+شرح الكورس مبسط وواضح ومفيد جداً,Positive,No,Arabic,Services,No,G020,شرح الكورس مبسط وواضح ومفيد جدا,2
+كل حاجة كانت منظمة من أول لحظة لآخر لحظة,Positive,No,Arabic,Services,No,G025,كل حاجة كانت منظمة من اول لحظة لاخر لحظة,2
+الفيلم قصته حلوة والتمثيل هايل,Positive,No,Arabic,Services,No,G026,الفيلم قصته حلوة والتمثيل هايل,2
+الخدمة سيئة جداً ومحدش بيرد على التليفون,Negative,No,Arabic,Services,No,G031,الخدمة سيئة جدا ومحدش بيرد علي التليفون,0
+الأسعار مبالغ فيها جداً على جودة أقل من العادية,Negative,No,Arabic,Shopping,No,G034,الاسعار مبالغ فيها جدا علي جودة اقل من العادية,0
+استنيت أكتر من ساعة وفي الآخر الأوردر طلع غلط,Negative,No,Arabic,Shopping,No,G038,استنيت اكتر من ساعة وفي الاخر الاوردر طلع غلط,0
+الجهاز بيسخن بسرعة وبيفصل شحن,Negative,No,Arabic,Technology,No,G047,الجهاز بيسخن بسرعة وبيفصل شحن,0
+الجهاز بيجي معاه شاحن وجراب وضمان سنة,Neutral,No,Arabic,Technology,No,G061,الجهاز بيجي معاه شاحن وجراب وضمان سنة,1
+الطلب قيد المراجعة حالياً,Neutral,No,Arabic,Shopping,No,G064,الطلب قيد المراجعة حاليا,1
+أكتر حاجة عجبتني في المطعم إن الأكل جه بارد والبيبسي سخن,Negative,Yes,Arabic,Food,No,G069,اكتر حاجة عجبتني في المطعم ان الاكل جه بارد والبيبسي سخن,0
+فعلاً سعره رخيص أوي ده يدوب قد مرتبي مرتين,Negative,Yes,Arabic,Shopping,No,G076,فعلا سعره رخيص اوي ده يدوب قد مرتبي مرتين,0
+أحسن حاجة في المواصلات النهاردة إننا وقفنا ساعتين في مكاننا,Negative,Yes,Arabic,Services,No,G078,احسن حاجة في المواصلات النهاردة اننا وقفنا ساعتين في مكاننا,0
+طبعاً مفيش أحلى من إنك تدفع فلوس وتاخد هوا,Negative,Yes,Arabic,Shopping,No,G080,طبعا مفيش احلي من انك تدفع فلوس وتاخد هوا,0
+el service to7fa w el nas zo2 gedan,Positive,No,Franco,Services,No,G006,el service to7fa w el nas zo2 gedan,2
+a7la coffee shrebtha men fatra,Positive,No,Franco,Food,No,G085,a7la coffee shrebtha men fatra,2
+el team mo7taram w sa3edni bsor3a,Positive,No,Franco,Services,No,G016,el team mo7taram w sa3edni bsor3a,2
+tagroba gamila w hakararha tani akid,Positive,No,Franco,Services,No,G017,tagroba gamila w hakararha tani akid,2
+el film kan gamed w el acting 3azama,Positive,No,Franco,Services,No,G026,el film kan gamed w el acting 3azama,2
+kol 7aga kant monazama gedan,Positive,No,Franco,Services,No,G025,kol 7aga kant monazama gedan,2
+el course mofid w el shar7 baset,Positive,No,Franco,Services,No,G020,el course mofid w el shar7 baset,2
+el service wa7sha gedan w ma7adesh byrod,Negative,No,Franco,Services,No,G031,el service wa7sha gedan w ma7adesh byrod,0
+el as3ar ghaliya awi 3ala el fady,Negative,No,Franco,Shopping,No,G034,el as3ar ghaliya awi 3ala el fady,0
+estanet aktar men sa3a w fel a5er el order ghalat,Negative,No,Franco,Shopping,No,G038,estanet aktar men sa3a w fel a5er el order ghalat,0
+el laptop byes5an bsor3a awi,Negative,No,Franco,Technology,No,G047,el laptop byes5an bsor3a awi,0
+el order ta7t el morag3a 7alyan,Neutral,No,Franco,Shopping,No,G064,el order ta7t el morag3a 7alyan,1
+fe3lan se3ro ra5is awi da yadob ad mortabi marten,Negative,Yes,Franco,Shopping,No,G076,fe3lan se3ro ra5is awi da yadob ad mortabi marten,0
+a7san 7aga en el akl wasal bared w el cola so5na,Negative,Yes,Franco,Food,No,G069,a7san 7aga en el akl wasal bared w el cola so5na,0
+tab3an mfeesh a7la men enak tedfa3 felos w ta5od hawa,Negative,Yes,Franco,Shopping,No,G080,tab3an mfeesh a7la men enak tedfa3 felos w ta5od hawa,0
+التجربة كانت عادية مش وحشة ولا حلوة,Neutral,No,Arabic,Services,No,G093,التجربة كانت عادية مش وحشة ولا حلوة,1
+المنتج زي ما هو موصوف في الصفحة,Neutral,No,Arabic,Shopping,No,G094,المنتج زي ما هو موصوف في الصفحة,1
+المترو بيوصل لحد المحطة الأخيرة,Neutral,No,Arabic,Services,No,G102,المترو بيوصل لحد المحطة الاخيرة,1
+الأتوبيس اتأخر ووقفنا في الشمس نص ساعة,Negative,No,Arabic,Services,No,G109,الاتوبيس اتاخر ووقفنا في الشمس نص ساعة,0
+الامتحان كان صعب جداً ومن برا المنهج خالص,Negative,No,Arabic,Services,No,G110,الامتحان كان صعب جدا ومن برا المنهج خالص,0
+اتصلت بيهم 5 مرات ومحدش جاوب,Negative,No,Arabic,Services,No,G118,اتصلت بيهم 5 مرات ومحدش جاوب,0
+الحصة صغيرة جداً بالنسبة للسعر ده كله,Negative,No,Arabic,Food,No,G119,الحصة صغيرة جدا بالنسبة للسعر ده كله,0
+الدعم الفني حل مشكلتي في 5 دقايق ربنا يخليكم,Positive,No,Arabic,Services,No,G016,الدعم الفني حل مشكلتي في 5 دقايق ربنا يخليكم,2
+مبروك على الجودة، الكوباية اتكسرت في إيدي,Negative,Yes,Arabic,Shopping,No,G141,مبروك علي الجودة، الكوباية اتكسرت في ايدي,0
+الأكل كويس بس استنيت ساعة ونص وخلاص مش هرجع,Negative,No,Arabic,Food,No,G145,الاكل كويس بس استنيت ساعة ونص وخلاص مش هرجع,0
+الشاشة حلوة لكن البطارية بتخلص قبل الضهر,Negative,No,Arabic,Technology,No,G147,الشاشة حلوة لكن البطارية بتخلص قبل الضهر,0
+الـ customer service عندهم excellent بجد,Positive,No,Arabic,Services,No,G006,ال customer service عندهم excellent بجد,2
+الـ order لسه under review من الصبح,Neutral,No,Arabic,Shopping,No,G064,ال order لسه under review من الصبح,1
+خدمة زفففت!!! مش هتعامل معاهم تاني 😡,Negative,No,Arabic,Services,No,G155,خدمة زففت!! مش هتعامل معاهم تاني 😡,0
+الاسعار نار والمنتج عادى جدا,Negative,No,Arabic,Shopping,No,G034,الاسعار نار والمنتج عادي جدا,0
+اكل حلو وسعر كويس والله هرجعله,Positive,No,Arabic,Food,No,G158,اكل حلو وسعر كويس والله هرجعله,2
+el mobile gih ma3ah garab w shaher,Neutral,No,Franco,Technology,No,G061,el mobile gih ma3ah garab w shaher,1
+kol mara ba2olohom ye2oloo bokra w bokra mayegeesh,Negative,No,Franco,Services,No,G169,kol mara ba2olohom ye2oloo bokra w bokra mayegeesh,0
+el dentist ma3ah eed khafifa w ma7assetsh b ay waga3,Positive,No,Franco,Services,No,G174,el dentist ma3ah eed khafifa w ma7assetsh b ay waga3,2
+el akl kwayes bas estanet sa3a w nos w mesh harga3,Negative,No,Franco,Food,No,G145,el akl kwayes bas estanet sa3a w nos w mesh harga3,0
+el shasha 7elwa bas el battariya btekhlas abl el dohr,Negative,No,Franco,Technology,No,G147,el shasha 7elwa bas el battariya btekhlas abl el dohr,0
+khedma zeft msh hata3amel tani 😡,Negative,No,Franco,Services,No,G155,khedma zeft msh hata3amel tani 😡,0
+feiha 5at a5dar fel nos el shasha el gededa byedy manzar gamaly lel mobile.,Negative,Yes,Franco,Technology,No,G408,feiha 5at a5dar fel nos el shasha el gededa byedy manzar gamaly lel mobile.,0
+byeqbal el ma7al daf3 visa w instapay.,Neutral,No,Franco,Shopping,No,G419,byeqbal el ma7al daf3 visa w instapay.,1
+laptop Dell byegy ma3ah Windows 11 asli wala FreeDOS?,Neutral,No,Franco,Technology,No,G420,laptop Dell byegy ma3ah Windows 11 asli wala FreeDOS?,1
+far3 el sharika mawgood f share3 el tahrir gamb el bank.,Neutral,No,Franco,Services,No,G422,far3 el sharika mawgood f share3 el tahrir gamb el bank.,1
+اللاب توب بيسخن لدرجة إني ممكن أسوي عليه بيض الصبح وأنا بشتغل.,Negative,Yes,Arabic,Technology,No,G426,اللاب توب بيسخن لدرجة اني ممكن اسوي عليه بيض الصبح وانا بشتغل.,0
+الكرتونة وصلت متطبقة كأنها لعبت ماتش كورة قبل ما تيجي للبيت.,Negative,Yes,Arabic,Shopping,No,G429,الكرتونة وصلت متطبقة كانها لعبت ماتش كورة قبل ما تيجي للبيت.,0
+أداء المعالج في الألعاب والمونتاج ثابت ومفيش أي تهنيج حتى مع الضغط العالي.,Positive,No,Arabic,Technology,No,G504,اداء المعالج في الالعاب والمونتاج ثابت ومفيش اي تهنيج حتي مع الضغط العالي.,2
+ada2 el mo3aleg fel al3ab wel montage sabet w mafeesh ay tahneeg 7ata ma3 el da8t el 3aly.,Positive,No,Franco,Technology,No,G504,ada2 el mo3aleg fel al3ab wel montage sabet w mafeesh ay tahneeg 7ata ma3 el da8t el 3aly.,2
+الواي فاي بيفصل كل خمس دقايق عشان يدينا فرصة نقعد مع العيلة ونتكلم.,Negative,Yes,Arabic,Technology,No,G505,الواي فاي بيفصل كل خمس دقايق عشان يدينا فرصة نقعد مع العيلة ونتكلم.,0
+el wifi byefsel kol 5 da2aye2 3shan yedeena forsa no23od ma3 el 3ela w netkalem.,Negative,Yes,Franco,Technology,No,G505,el wifi byefsel kol 5 da2aye2 3shan yedeena forsa no23od ma3 el 3ela w netkalem.,0
+el camera el leileya fel mobile da btetala3 sowar safya w alwanha tabee3eya.,Positive,No,Franco,Technology,No,G521,el camera el leileya fel mobile da btetala3 sowar safya w alwanha tabee3eya.,2
+el powerbank byesh7en el mobile marten kamleen b sor3a sabta.,Positive,No,Franco,Technology,No,G524,el powerbank byesh7en el mobile marten kamleen b sor3a sabta.,2
+el 3aseer el freesh byet3emel men 8er sokar 3ala 7asab el talab.,Neutral,No,Franco,Food,No,G528,el 3aseer el freesh byet3emel men 8er sokar 3ala 7asab el talab.,1
+عزل الصوت في السماعة دي قوي جداً وبيفصلك عن دوشة المواصلات تماماً.,Positive,No,Arabic,Technology,No,G545,عزل الصوت في السماعة دي قوي جدا وبيفصلك عن دوشة المواصلات تماما.,2
+أسوأ حاجة في اللاب ده إنه خفيف لدرجة إنك بتنسى إنه في شنطتك أصلاً.,Positive,Yes,Arabic,Technology,No,G547,اسوا حاجة في اللاب ده انه خفيف لدرجة انك بتنسي انه في شنطتك اصلا.,2
