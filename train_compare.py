@@ -100,7 +100,7 @@ def finetune(model_name, seed, tr, va, te):
     args = TrainingArguments(
         output_dir=out_dir, num_train_epochs=EPOCHS, learning_rate=LR,
         per_device_train_batch_size=BATCH, per_device_eval_batch_size=32,
-        warmup_ratio=0.1, weight_decay=0.01,
+        warmup_steps=18, weight_decay=0.01,
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
         load_best_model_at_end=True, metric_for_best_model="f1",
         seed=seed, fp16=torch.cuda.is_available(), report_to="none", logging_strategy="no")
