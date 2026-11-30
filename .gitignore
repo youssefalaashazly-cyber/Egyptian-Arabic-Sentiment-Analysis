@@ -5,6 +5,7 @@ data/
 checkpoints/
 .vscode/
 saved_mbert_model/
+saved_best_model/
 *.zip
 *.ipynb_checkpoints
 saved_model_preds_*.csv

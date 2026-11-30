@@ -1,15 +1,13 @@
-"""Train + compare models on dataset/train_400.csv, val_400.csv, test_400.csv.
+"""Train + compare models on dataset/train_1400.csv, val_1400.csv, test_1400.csv.
 
 Colab (Runtime > Change runtime type > T4 GPU), from the project folder:
-    !pip install -q transformers datasets accelerate scikit-learn
+    !pip install -q -r requirements-train.txt
     %run train_compare.py
-
-Rows produced: majority baseline, TF-IDF + logistic regression, the pretrained
-Younes model (no training), and fine-tuned XLM-R / multilingual BERT (3 seeds each).
-Needs columns: Text, Sentiment (Negative/Neutral/Positive), Sarcasm (Yes/No), Language.
 """
 import inspect
 import shutil
+import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -17,17 +15,27 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score
 
+sys.path.insert(0, "src")
+from egysent.preprocess import clean_tweet
+
 DATA_DIR = "dataset"
+DATASET_TAG = "1400"
+BEST_MODEL_DIR = "saved_best_model"
+
 LABELS = ["Negative", "Neutral", "Positive"]
 L2I = {l: i for i, l in enumerate(LABELS)}
-MODELS = ["xlm-roberta-base", "bert-base-multilingual-cased"]
-SEEDS = [1, 2, 3]
-EPOCHS, LR, BATCH, MAXLEN = 10, 2e-5, 16, 96
+MODELS = [
+    "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "UBC-NLP/MARBERTv2",
+]
+SEEDS = [42, 7, 123]
+EPOCHS, LR, BATCH, MAXLEN = 6, 2e-5, 16, 128
 
 
 def load(name):
-    df = pd.read_csv(f"{DATA_DIR}/{name}_400.csv", encoding="utf-8-sig")
+    df = pd.read_csv(f"{DATA_DIR}/{name}_{DATASET_TAG}.csv", encoding="utf-8-sig")
     df["y"] = df["Sentiment"].map(L2I)
+    df["processed_text"] = df["Text"].astype(str).apply(clean_tweet)
     return df
 
 
@@ -56,20 +64,18 @@ def baselines(tr, te):
     rows["majority"] = score(te, np.full(len(te), tr["y"].mode()[0]))
     vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True)
     clf = LogisticRegression(max_iter=2000, class_weight="balanced")
-    clf.fit(vec.fit_transform(tr["Text"]), tr["y"])
-    rows["tfidf_logreg"] = score(te, clf.predict(vec.transform(te["Text"])))
+    clf.fit(vec.fit_transform(tr["processed_text"]), tr["y"])
+    rows["tfidf_logreg"] = score(te, clf.predict(vec.transform(te["processed_text"])))
     return rows
 
 
 def younes_zero_shot(te):
-    """Pretrained 4-class model, no training. 'objective' -> Neutral; 'mixed' counts as wrong.
-    It has no sarcasm class, so acc_sarcasm = sentiment accuracy on the sarcastic rows
-    (gold = the intended meaning, so a model reading the literal words is expected to score low)."""
+    """Pretrained 4-class model, no training. 'objective' -> Neutral; 'mixed' counts as wrong."""
     from transformers import pipeline
 
     clf = pipeline("text-classification",
                    model="abdElrahmanWaelYounes/egyptian-arabic-sentiment", top_k=None)
-    outs = clf(te["Text"].tolist(), truncation=True, max_length=512, batch_size=16)
+    outs = clf(te["processed_text"].tolist(), truncation=True, max_length=512, batch_size=16)
     m = {"negative": 0, "objective": 1, "positive": 2}
     pred = [m.get(max(o, key=lambda s: s["score"])["label"].lower(), -1) for o in outs]
     return score(te, pred)
@@ -85,7 +91,7 @@ def finetune(model_name, seed, tr, va, te):
     tok = AutoTokenizer.from_pretrained(model_name)
 
     def prep(df):
-        ds = Dataset.from_dict({"text": df["Text"].tolist(), "label": df["y"].tolist()})
+        ds = Dataset.from_dict({"text": df["processed_text"].tolist(), "label": df["y"].tolist()})
         return ds.map(lambda b: tok(b["text"], truncation=True, max_length=MAXLEN),
                       batched=True, remove_columns=["text"])
 
@@ -100,20 +106,20 @@ def finetune(model_name, seed, tr, va, te):
     args = TrainingArguments(
         output_dir=out_dir, num_train_epochs=EPOCHS, learning_rate=LR,
         per_device_train_batch_size=BATCH, per_device_eval_batch_size=32,
-        warmup_steps=18, weight_decay=0.01,
+        warmup_steps=30, weight_decay=0.01,
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
         load_best_model_at_end=True, metric_for_best_model="f1",
         seed=seed, fp16=torch.cuda.is_available(), report_to="none", logging_strategy="no")
-    # newer transformers call this argument processing_class, older ones tokenizer
     tok_arg = "processing_class" if "processing_class" in inspect.signature(
         Trainer.__init__).parameters else "tokenizer"
     trainer = Trainer(model=model, args=args, train_dataset=tr_ds, eval_dataset=va_ds,
                       data_collator=DataCollatorWithPadding(tok),
                       compute_metrics=metrics, **{tok_arg: tok})
     trainer.train()
+    val_metrics = trainer.evaluate(va_ds)
+    val_f1 = val_metrics["eval_f1"]
     pred = trainer.predict(te_ds).predictions.argmax(-1)
-    shutil.rmtree(out_dir, ignore_errors=True)
-    return pred
+    return pred, val_f1, trainer, tok, out_dir
 
 
 if __name__ == "__main__":
@@ -124,14 +130,27 @@ if __name__ == "__main__":
     rows = [{"model": k, "seed": 0, **v} for k, v in baselines(tr, te).items()]
     rows.append({"model": "younes_zero_shot", "seed": 0, **younes_zero_shot(te)})
 
+    best_overall_val_f1 = -1.0
+    best_model_info = ""
+
     for name in MODELS:
         for seed in SEEDS:
-            pred = finetune(name, seed, tr, va, te)
+            pred, val_f1, trainer, tok, out_dir = finetune(name, seed, tr, va, te)
             s = score(te, pred)
             rows.append({"model": name, "seed": seed, **s})
-            print(f"{name} seed {seed}: acc {s['acc']:.3f}  macro-F1 {s['f1']:.3f}")
-            if seed == SEEDS[0]:  # keep one set of predictions for error analysis
-                te.assign(pred=[LABELS[i] for i in pred]).drop(columns="y").to_csv(
+            print(f"{name} seed {seed}: val_F1 {val_f1:.3f} | test_acc {s['acc']:.3f}  test_F1 {s['f1']:.3f}")
+
+            if val_f1 > best_overall_val_f1:
+                best_overall_val_f1 = val_f1
+                best_model_info = f"{name} (seed={seed}, val_F1={val_f1:.3f}, test_acc={s['acc']:.3f})"
+                if Path(BEST_MODEL_DIR).exists():
+                    shutil.rmtree(BEST_MODEL_DIR)
+                trainer.save_model(BEST_MODEL_DIR)
+                tok.save_pretrained(BEST_MODEL_DIR)
+
+            shutil.rmtree(out_dir, ignore_errors=True)
+            if seed == SEEDS[0]:
+                te.assign(pred=[LABELS[i] for i in pred]).drop(columns=["y", "processed_text"]).to_csv(
                     f"preds_{name.replace('/', '_')}.csv", index=False, encoding="utf-8-sig")
 
     res = pd.DataFrame(rows)
@@ -143,4 +162,5 @@ if __name__ == "__main__":
     summary.to_csv("results_summary.csv")
     print("\n" + "=" * 70)
     print(summary.to_string())
-    print("\nSaved results_all_runs.csv, results_summary.csv, preds_*.csv")
+    print(f"\nBest model saved to '{BEST_MODEL_DIR}/': {best_model_info}")
+    print("Saved results_all_runs.csv, results_summary.csv, preds_*.csv")
