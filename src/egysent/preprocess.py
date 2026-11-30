@@ -16,7 +16,7 @@ _HASHTAG = re.compile(r"#(\w+)")
 _DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۭ]")
 _TATWEEL = "ـ"
 _ALEF = re.compile("[آأإٱ]")  # آ أ إ ٱ -> ا
-_REPEATS = re.compile(r"([^\W\d_])\1{2,}")
+_REPEATS = re.compile(r"(.)\1{2,}")  # 3+ of the same character
 _SPACES = re.compile(r"\s+")
 
 USER_TOKEN = "مستخدم"
