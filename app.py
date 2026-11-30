@@ -1,17 +1,22 @@
 import os
 import sys
+from pathlib import Path
+
 import gradio as gr
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-sys.path.insert(0, "src")
-from egysent.preprocess import clean_tweet
+ROOT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT_DIR / "src"))
+from egysent.preprocess import clean_tweet  # noqa: E402
 
-MODEL_SOURCE = (
-    "saved_best_model"
-    if os.path.exists("saved_best_model")
+LOCAL_MODEL_DIR = ROOT_DIR / "saved_best_model"
+DEFAULT_MODEL = (
+    str(LOCAL_MODEL_DIR)
+    if LOCAL_MODEL_DIR.exists()
     else "shazly1/egyptian-arabic-sentiment-marbertv2"
 )
+MODEL_SOURCE = os.getenv("MODEL_ID", DEFAULT_MODEL)
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_SOURCE)
 model = AutoModelForSequenceClassification.from_pretrained(MODEL_SOURCE)
@@ -25,10 +30,14 @@ LABELS_AR = {
 
 
 def analyze_sentiment(text: str):
-    if not text or not text.strip():
+    text = (text or "").strip()
+    if not text:
         return "اكتب جملة الأول...", "", {}
 
     cleaned = clean_tweet(text)
+    if not cleaned:
+        return "اكتب جملة الأول...", "", {}
+
     inputs = tokenizer(cleaned, return_tensors="pt", truncation=True, max_length=128)
     with torch.no_grad():
         probs = torch.softmax(model(**inputs).logits, dim=-1)[0]
@@ -63,7 +72,8 @@ demo = gr.Interface(
         ["el akl kan ta7fa w el service gamda"],
         ["برافو عليكم بجد، النت فصل في نص الامتحان، خدمة عالمية!"],
     ],
+    flagging_mode="never",
 )
 
 if __name__ == "__main__":
-    demo.launch(share=True)
+    demo.launch(share=not bool(os.getenv("SPACE_ID")))

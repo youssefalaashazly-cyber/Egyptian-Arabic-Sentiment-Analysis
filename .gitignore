@@ -1,12 +1,16 @@
 .venv/
 __pycache__/
 .pytest_cache/
+.gradio/
 data/
 checkpoints/
+out/
 .vscode/
 saved_mbert_model/
 saved_best_model/
 *.zip
 *.ipynb_checkpoints
 saved_model_preds_*.csv
-check_saved_model.py
+results_all_runs.csv
+results_summary.csv
+preds_*.csv

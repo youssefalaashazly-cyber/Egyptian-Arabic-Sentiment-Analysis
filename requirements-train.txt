@@ -1,4 +1,7 @@
 transformers==5.20.2
+torch
+datasets
+pandas
 scikit-learn>=1.5
 matplotlib>=3.8
 egyptian-arabizi-franco
