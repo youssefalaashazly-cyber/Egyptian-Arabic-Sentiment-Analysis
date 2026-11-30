@@ -1,3 +1,4 @@
 transformers==5.20.2
 torch
 gradio==6.30.0
+egyptian-arabizi-franco

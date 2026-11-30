@@ -3,6 +3,9 @@ __pycache__/
 .pytest_cache/
 data/
 checkpoints/
-*.ipynb_checkpoints
+.vscode/
 saved_mbert_model/
 *.zip
+*.ipynb_checkpoints
+saved_model_preds_*.csv
+check_saved_model.py

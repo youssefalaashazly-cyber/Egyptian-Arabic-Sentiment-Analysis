@@ -1,3 +1,4 @@
 transformers==5.20.2
 scikit-learn>=1.5
 matplotlib>=3.8
+egyptian-arabizi-franco
