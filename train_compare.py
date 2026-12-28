@@ -4,6 +4,7 @@ Colab (Runtime > Change runtime type > T4 GPU), from the project folder:
     !pip install -q -r requirements-train.txt
     %run train_compare.py
 """
+import argparse
 import inspect
 import shutil
 import sys
@@ -32,8 +33,8 @@ SEEDS = [42, 7, 123]
 EPOCHS, LR, BATCH, MAXLEN = 6, 2e-5, 16, 128
 
 
-def load(name):
-    df = pd.read_csv(f"{DATA_DIR}/{name}_{DATASET_TAG}.csv", encoding="utf-8-sig")
+def load(name, tag=DATASET_TAG):
+    df = pd.read_csv(f"{DATA_DIR}/{name}_{tag}.csv", encoding="utf-8-sig")
     df["y"] = df["Sentiment"].map(L2I)
     df["processed_text"] = df["Text"].astype(str).apply(clean_tweet)
     return df
@@ -81,7 +82,7 @@ def younes_zero_shot(te):
     return score(te, pred)
 
 
-def finetune(model_name, seed, tr, va, te):
+def finetune(model_name, seed, tr, va, te, epochs=EPOCHS):
     import torch
     from datasets import Dataset
     from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
@@ -104,7 +105,7 @@ def finetune(model_name, seed, tr, va, te):
 
     out_dir = f"out/{model_name.replace('/', '_')}_{seed}"
     args = TrainingArguments(
-        output_dir=out_dir, num_train_epochs=EPOCHS, learning_rate=LR,
+        output_dir=out_dir, num_train_epochs=epochs, learning_rate=LR,
         per_device_train_batch_size=BATCH, per_device_eval_batch_size=32,
         warmup_steps=30, weight_decay=0.01,
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
@@ -123,8 +124,17 @@ def finetune(model_name, seed, tr, va, te):
 
 
 if __name__ == "__main__":
-    tr, va, te = load("train"), load("val"), load("test")
-    print(f"train {len(tr)} | val {len(va)} | test {len(te)} | "
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tag", default=DATASET_TAG, help="Dataset tag for train/val CSVs (e.g. 1400, 5000, 10000)")
+    parser.add_argument("--test-tag", default=None, help="Dataset tag for test CSV (defaults to --tag)")
+    parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS, help="Random seeds to run")
+    parser.add_argument("--epochs", type=int, default=EPOCHS, help="Training epochs")
+    parser.add_argument("--models", nargs="+", default=MODELS, help="HF model names to compare")
+    cli = parser.parse_args()
+
+    test_tag = cli.test_tag or cli.tag
+    tr, va, te = load("train", cli.tag), load("val", cli.tag), load("test", test_tag)
+    print(f"train({cli.tag}) {len(tr)} | val({cli.tag}) {len(va)} | test({test_tag}) {len(te)} | "
           f"test classes: {te['Sentiment'].value_counts().to_dict()}")
 
     rows = [{"model": k, "seed": 0, **v} for k, v in baselines(tr, te).items()]
@@ -133,9 +143,9 @@ if __name__ == "__main__":
     best_overall_val_f1 = -1.0
     best_model_info = ""
 
-    for name in MODELS:
-        for seed in SEEDS:
-            pred, val_f1, trainer, tok, out_dir = finetune(name, seed, tr, va, te)
+    for name in cli.models:
+        for seed in cli.seeds:
+            pred, val_f1, trainer, tok, out_dir = finetune(name, seed, tr, va, te, epochs=cli.epochs)
             s = score(te, pred)
             rows.append({"model": name, "seed": seed, **s})
             print(f"{name} seed {seed}: val_F1 {val_f1:.3f} | test_acc {s['acc']:.3f}  test_F1 {s['f1']:.3f}")
@@ -149,7 +159,7 @@ if __name__ == "__main__":
                 tok.save_pretrained(BEST_MODEL_DIR)
 
             shutil.rmtree(out_dir, ignore_errors=True)
-            if seed == SEEDS[0]:
+            if seed == cli.seeds[0]:
                 te.assign(pred=[LABELS[i] for i in pred]).drop(columns=["y", "processed_text"]).to_csv(
                     f"preds_{name.replace('/', '_')}.csv", index=False, encoding="utf-8-sig")
 

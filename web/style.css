@@ -1,0 +1,609 @@
+/* تحليل المشاعر: ثيم غامق مسطّح (من غير تدرجات ولا توهّج). اللون الوحيد المتحرك هو الوش. */
+
+:root {
+  color-scheme: dark;
+  --glow: 127, 178, 255;
+
+  --bg: #0a0d14;
+  --navy: #0b1020;          /* لون النص على الزراير الفاتحة */
+  --navy-text: #b9c4ea;
+  --text: #e8edff;
+  --muted: #8d98ba;
+  --line: #1f2635;
+  --card: #10141d;
+  --field: #0a0d14;
+  --accent: #f1f4fb;
+  --accent-dark: #ffffff;
+
+  --pos: #34e0a1;
+  --neg: #ff6b81;
+  --neu: #7fb2ff;
+  --track: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-y: scroll;
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+::selection { background: rgba(255, 255, 255, 0.22); }
+
+/* الواجهة مش بتتحدد بالماوس، بس خانات الكتابة والنص المعالج */
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+input, textarea, #cleaned { -webkit-user-select: text; user-select: text; }
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---- الهيرو ---- */
+
+.top {
+  padding: 1.25rem 0 0;
+  text-align: center;
+}
+
+.top h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.7rem, 4.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.top h1, .auth-title { text-wrap: balance; }
+
+.top p {
+  max-width: 36rem;
+  min-height: 3.4em; /* سطرين محجوزين: الارتفاع ثابت في العربي والإنجليزي */
+  margin: 0 auto;
+  text-wrap: pretty;
+  color: var(--navy-text);
+}
+
+/* ---- المحتوى ---- */
+
+main { position: relative; margin-top: 1.5rem; }
+.top:has(.stage) + main { margin-top: -2.75rem; }
+
+.card {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  resize: none;
+  overflow-y: auto;
+  max-height: 260px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea::placeholder { color: #5d688a; }
+
+textarea:focus {
+  outline: none;
+  border-color: #5a6783;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+button { font: inherit; cursor: pointer; }
+
+#submit {
+  min-width: 9rem;
+  padding: 0.6rem 1.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #0a0d14;
+  font-weight: 700;
+  transition: background 0.15s, transform 0.1s;
+}
+
+#submit:hover { background: var(--accent-dark); }
+#submit:active { transform: scale(0.98); }
+
+#submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+  filter: none;
+}
+
+.hint { color: var(--muted); font-size: 0.9rem; }
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.examples-label { color: var(--muted); font-size: 0.95rem; }
+
+.chip {
+  padding: 0.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.chip:hover {
+  border-color: #5a6783;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 3px;
+}
+
+/* ---- error ---- */
+
+.error {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid rgba(255, 107, 129, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 107, 129, 0.09);
+  color: #ffb3bf;
+}
+
+/* ---- النتيجة: المكان الوحيد بألوان الحالة ---- */
+
+.result { overflow: hidden; }
+
+.result::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--neu);
+}
+.result.pos::before { background: var(--pos); }
+.result.neg::before { background: var(--neg); }
+
+.result h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.verdict {
+  margin: 0.1rem 0 1.25rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.result.pos .verdict { color: var(--pos); }
+.result.neg .verdict { color: var(--neg); }
+.result.neu .verdict { color: var(--neu); }
+
+.bars { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+
+.bars li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 4rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fill.pos { background: var(--pos); }
+.fill.neg { background: var(--neg); }
+.fill.neu { background: var(--neu); }
+
+.pct {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.cleaned {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.cleaned span:first-child { margin-inline-end: 0.4rem; }
+#cleaned { color: var(--text); }
+
+/* ---- footer ---- */
+
+.foot {
+  padding-top: 0.5rem;
+  padding-bottom: 2.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* ---- شاشات صغيرة ---- */
+
+@media (max-width: 520px) {
+  .top { padding-top: 0.9rem; }
+  .card { padding: 1.15rem; border-radius: 18px; }
+  .verdict { font-size: 2rem; }
+  .hint { display: none; }
+  .top p { min-height: 5.1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill, #submit, .chip, textarea { transition: none; }
+}
+
+/* ---- توست "لازم تسجّل" ---- */
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  inset-block-start: 1rem;
+  inset-inline: 0;
+  display: flex;
+  gap: 0.8rem;
+  width: min(calc(100% - 2rem), 26rem);
+  margin-inline: auto;
+  padding: 1rem 1.1rem;
+  padding-inline: 1.1rem 2.6rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid #f2b94b;
+  border-radius: 16px;
+  background: #151a26;
+  color: var(--text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  animation: toast-in 0.3s ease;
+}
+
+.toast-icon { font-size: 1.4rem; line-height: 1.4; }
+.toast-body { flex: 1; }
+.toast-body strong { display: block; font-size: 1rem; }
+.toast-body p { margin: 0.15rem 0 0.8rem; color: var(--muted); font-size: 0.92rem; line-height: 1.6; text-wrap: balance; }
+
+.toast-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.toast-btn {
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.toast-btn:hover { border-color: var(--accent); color: #ffffff; }
+.toast-btn.primary { border-color: transparent; background: var(--accent); color: #0a0d14; font-weight: 700; }
+.toast-btn.primary:hover { filter: brightness(1.08); }
+
+.toast-close {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.toast-close::before { content: "×"; }
+.toast-close:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+
+/* ---------- المجسم 3D: طايف على الصفحة من غير صندوق ---------- */
+.stage {
+  height: 380px;
+  margin: 0.25rem 0 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  /* الأطراف بتتلاشى، فمفيش حواف مستطيلة ظاهرة حتى لما الموجة تكبر */
+  -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 55%, transparent 100%);
+}
+.stage canvas { display: block; width: 100%; height: 100%; }
+.stage[hidden] { display: none; }
+@media (max-width: 480px) { .stage { height: 290px; } }
+
+/* ---------- رسايل الخطأ والنجاح كنوتيفيكيشن (notify.js) ---------- */
+/* الأساس: الرسالة متثبتة فوق الشاشة وفوق أي حاجة، وبتنزل بأنيميشن */
+.error.toast-live, .success.toast-live {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(92vw, 440px);
+  margin: 0 auto;
+  padding: 0.95rem 1.1rem;
+  padding-inline-start: 3.2rem;
+  border-radius: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+  animation: notify-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.error.toast-live { color: #ffb3bf; border: 1px solid rgba(255, 107, 129, 0.45); box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.7), 0 0 36px -6px rgba(255, 107, 129, 0.35); }
+.success.toast-live { color: #9cf0cf; border: 1px solid rgba(52, 224, 161, 0.45); }
+.error.toast-live, .success.toast-live { background: #0e2a22; }
+.error.toast-live { background: #2a1219; }
+.success.toast-live { background: rgba(10, 40, 32, 0.92); box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.7), 0 0 36px -6px rgba(52, 224, 161, 0.4); }
+
+.error.toast-live::before, .success.toast-live::before {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-top: -0.85rem;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.error.toast-live::before { content: "!"; background: rgba(255, 107, 129, 0.22); color: #ff8fa0; }
+.success.toast-live::before { content: "✓"; background: rgba(52, 224, 161, 0.2); color: #5ff0bb; }
+
+/* شريط الوقت اللي بيفضى لحد ما الرسالة تختفي */
+.error.toast-live::after, .success.toast-live::after {
+  content: "";
+  position: absolute;
+  inset-inline: 1.1rem;
+  inset-block-end: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.55;
+  transform-origin: right center;
+  animation: notify-timer 5.5s linear both;
+}
+html[dir="ltr"] .error.toast-live::after, html[dir="ltr"] .success.toast-live::after { transform-origin: left center; }
+
+.error.toast-live.leaving, .success.toast-live.leaving { animation: notify-out 0.35s ease-in both; }
+
+@keyframes notify-in {
+  0%   { opacity: 0; transform: translateY(-140%) scale(0.96); }
+  30%  { opacity: 1; transform: translateY(0) scale(1); }
+  42%  { transform: translateX(-9px); }
+  54%  { transform: translateX(8px); }
+  66%  { transform: translateX(-6px); }
+  78%  { transform: translateX(4px); }
+  90%  { transform: translateX(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes notify-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(-120%) scale(0.96); }
+}
+@keyframes notify-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* الصفحة بتتهز مع الخطأ */
+.page-shake { animation: page-shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes page-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error.toast-live, .success.toast-live { animation: none; }
+  .error.toast-live::after, .success.toast-live::after { animation: none; }
+  .page-shake { animation: none; }
+}
+
+/* ---------- نافذة الدخول بعد التجربة المجانية ---------- */
+body.modal-open { overflow: hidden; }
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(4, 6, 11, 0.72);
+  animation: modal-fade 0.2s ease both;
+}
+.modal-backdrop.leaving { animation: modal-fade-out 0.2s ease both; }
+
+.modal {
+  position: relative;
+  width: min(100%, 24rem);
+  padding: 2rem 1.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8);
+  animation: modal-pop 0.3s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+.modal:focus { outline: none; }
+.modal-backdrop.leaving .modal { animation: modal-pop-out 0.2s ease both; }
+
+.modal h2 { margin: 0 0 0.35rem; font-size: 1.35rem; line-height: 1.4; }
+.modal .modal-sub { margin: 0 0 1.4rem; color: var(--muted); font-size: 0.95rem; text-wrap: balance; }
+
+.modal .field { margin-bottom: 1rem; }
+.modal label { font-size: 0.95rem; }
+
+.modal input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+.modal input:focus { outline: none; border-color: #5a6783; }
+.modal input::placeholder { color: #566079; }
+html[lang="ar"] .modal input { text-align: right; }
+html[lang="en"] .modal input { text-align: left; }
+
+.modal .pw-wrap { position: relative; }
+.modal .pw-wrap input { padding-inline-end: 4.5rem; }
+.modal .pw-toggle {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.15rem 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.modal .pw-toggle:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+
+.modal-error {
+  margin: -0.2rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 107, 129, 0.1);
+  color: #ff9aa9;
+  font-size: 0.92rem;
+}
+
+.modal-btn {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #0a0d14;
+  font-weight: 700;
+  transition: background 0.15s, transform 0.1s;
+}
+.modal-btn:hover { background: var(--accent-dark); }
+.modal-btn:active { transform: scale(0.98); }
+.modal-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.modal .modal-alt {
+  margin: 1.2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.93rem;
+  text-align: center;
+}
+.modal-alt a { margin-inline-start: 0.3rem; color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.modal-alt a:hover { color: #ffffff; }
+
+.modal-close {
+  position: absolute;
+  inset-block-start: 0.8rem;
+  inset-inline-end: 0.8rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.modal-close::before { content: "×"; }
+.modal-close:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+
+@keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes modal-pop { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes modal-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .modal-backdrop, .modal { animation: none; } }
+
+/* ---- إعدادات العرض (من صفحة الإعدادات، بتتطبّق من prefs.js) ---- */
+html[data-font="sm"] { font-size: 14.5px; }
+html[data-font="lg"] { font-size: 18px; }
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-face="off"] #face3d { display: none; }
+html[data-face="off"] .top:has(.stage) + main { margin-top: 1.5rem; }

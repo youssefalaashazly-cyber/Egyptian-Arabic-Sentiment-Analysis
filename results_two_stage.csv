@@ -1,0 +1,3 @@
+stage,val_1400_f1,acc,f1,acc_arabic,acc_franco,acc_sarcasm,acc_no_sarcasm
+stage1_clean_5000,0.711,0.681,0.643,0.694,0.609,0.682,0.68
+stage2_adapt_1400,0.756,0.694,0.663,0.702,0.652,0.705,0.69

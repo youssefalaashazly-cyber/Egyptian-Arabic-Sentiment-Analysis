@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="index.title">تحليل المشاعر في اللهجة المصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261220">
+  <link rel="stylesheet" href="auth.css?v=20261220">
+  <script src="prefs.js?v=20261220"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <nav class="site-nav" data-i18n-aria="nav.aria" aria-label="التنقل الرئيسي">
+        <a class="brand" href="index.html" data-i18n="nav.brand">تحليل المشاعر</a>
+        <div class="nav-links">
+          <a class="nav-link" href="login.html" data-i18n="nav.login">تسجيل الدخول</a>
+          <a class="nav-link primary" href="register.html" data-i18n="nav.register">إنشاء حساب</a>
+        </div>
+      </nav>
+      <h1 data-i18n="index.title">تحليل المشاعر في اللهجة المصرية</h1>
+      <p data-i18n="index.sub">اكتب جملة بالعامية المصرية أو بالفرانكو، والموديل يحدد إذا كانت إيجابية أو سلبية أو محايدة.</p>
+      <div id="face3d" class="stage" data-style="pureFx" data-bare role="img" aria-label="وش ثلاثي الأبعاد بيتغير حسب النتيجة"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="card" aria-labelledby="input-label">
+      <form id="form">
+        <label id="input-label" for="text" data-i18n="index.label">الجملة</label>
+        <textarea id="text" name="text" rows="3" maxlength="1000" dir="auto"
+          data-i18n-placeholder="index.placeholder"
+          placeholder="مثال: الأكل تحفة والخدمة سريعة" required></textarea>
+
+        <div class="actions">
+          <button type="submit" id="submit" data-i18n="index.submit">حلّل الجملة</button>
+          <span class="hint" data-i18n="index.hint">Enter للتحليل · Shift + Enter سطر جديد</span>
+        </div>
+      </form>
+
+      <div class="examples">
+        <span class="examples-label" data-i18n="index.examples">جرّب مثال:</span>
+        <button type="button" class="chip" data-i18n="ex.egy" data-text="الأكل تحفة والخدمة سريعة جداً بصراحة">مصري</button>
+        <button type="button" class="chip" data-i18n="ex.franco" data-text="el akl kan ta7fa w el service gamda">فرانكو</button>
+        <button type="button" class="chip" data-i18n="ex.sarcasm" data-text="برافو عليكم بجد، النت فصل في نص الامتحان، خدمة عالمية!">سخرية</button>
+        <button type="button" class="chip" data-i18n="ex.neutral" data-text="الفيلم بيبدأ الساعة 8">محايد</button>
+      </div>
+    </section>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section id="result" class="card result" aria-live="polite" hidden>
+      <h2 data-i18n="result.title">النتيجة</h2>
+      <p id="verdict" class="verdict"></p>
+
+      <ul id="bars" class="bars"></ul>
+
+      <p class="cleaned">
+        <span data-i18n="result.cleaned">النص بعد المعالجة وتحويل الفرانكو:</span>
+        <span id="cleaned" dir="auto"></span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap foot" data-i18n="index.footer">
+    الموديل: MARBERTv2 مدرّب على مرحلتين (~5,050 مراجعة مصرية وعربية + 1,400 مراجعة) مع كاشف سخرية مدمج (F1 ≈ 0.65). الدقة 74.3% وMacro-F1 0.719 على بيانات الاختبار (صفر تداخل).
+  </footer>
+
+  <script src="i18n.js?v=20261220"></script>
+  <script src="notify.js?v=20261220"></script>
+  <script src="nav.js?v=20261220"></script>
+  <script src="three.min.js?v=20261220"></script>
+  <script src="face3d.js?v=20261220"></script>
+  <script src="script.js?v=20261220"></script>
+</body>
+</html>

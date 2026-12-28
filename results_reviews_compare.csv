@@ -1,0 +1,4 @@
+exp,val_1400_f1,acc,f1,acc_arabic,acc_franco,acc_sarcasm,acc_no_sarcasm
+baseline_1400,0.73,0.708,0.683,0.719,0.652,0.75,0.69
+reviews_stage1,0.489,0.556,0.49,0.587,0.391,0.5,0.58
+reviews_then_1400,0.688,0.715,0.678,0.736,0.609,0.75,0.7

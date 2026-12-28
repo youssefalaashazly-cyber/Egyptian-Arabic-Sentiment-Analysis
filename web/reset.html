@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="reset.title">باسورد جديد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261220">
+  <link rel="stylesheet" href="auth.css?v=20261220">
+  <script src="prefs.js?v=20261220"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <nav class="site-nav" data-i18n-aria="nav.aria" aria-label="التنقل الرئيسي">
+        <a class="brand" href="index.html" data-i18n="nav.brand">تحليل المشاعر</a>
+        <div class="nav-links">
+          <a class="nav-link" href="login.html" data-i18n="nav.login">تسجيل الدخول</a>
+          <a class="nav-link primary" href="register.html" data-i18n="nav.register">إنشاء حساب</a>
+        </div>
+      </nav>
+      <h1 data-i18n="reset.title">اختار باسورد جديد</h1>
+      <p data-i18n="reset.sub">الصفحة دي بتفتح من الرابط اللي وصلك على الإيميل.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card auth-card" aria-labelledby="form-title">
+      <h2 id="form-title" class="auth-title" data-i18n="reset.card">الباسورد الجديد</h2>
+
+      <div id="form-error" class="error" role="alert" hidden></div>
+      <div id="form-success" class="success" role="status" hidden></div>
+
+      <form id="reset-form" novalidate>
+        <div class="field">
+          <label for="password" data-i18n="f.passwordNew">الباسورد الجديد</label>
+          <div class="pw-wrap">
+            <input id="password" name="password" type="password"
+              autocomplete="new-password" data-i18n-placeholder="ph.password" placeholder="8 حروف على الأقل"
+              aria-describedby="password-help password-error" required>
+            <button type="button" class="pw-toggle" data-target="password"
+              data-i18n="pw.show" data-i18n-aria="pw.showAria" aria-label="إظهار الباسورد">إظهار</button>
+          </div>
+          <p id="password-help" class="help" data-i18n="help.password">لازم يحتوي على حروف وأرقام.</p>
+          <p id="password-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm" data-i18n="f.confirm">تأكيد الباسورد</label>
+          <div class="pw-wrap">
+            <input id="confirm" name="confirm" type="password"
+              autocomplete="new-password" data-i18n-placeholder="ph.confirm" placeholder="اكتب الباسورد تاني"
+              aria-describedby="confirm-error" required>
+            <button type="button" class="pw-toggle" data-target="confirm"
+              data-i18n="pw.show" data-i18n-aria="pw.showAria" aria-label="إظهار الباسورد">إظهار</button>
+          </div>
+          <p id="confirm-error" class="field-error" hidden></p>
+        </div>
+
+        <button type="submit" id="submit" class="full" data-i18n="reset.submit">حفظ الباسورد الجديد</button>
+      </form>
+
+      <p class="switch"><a href="forgot.html" data-i18n="reset.again">اطلب رابط جديد</a></p>
+    </section>
+  </main>
+
+  <script src="i18n.js?v=20261220"></script>
+  <script src="notify.js?v=20261220"></script>
+  <script src="nav.js?v=20261220"></script>
+  <script src="auth.js?v=20261220"></script>
+  <script src="reset.js?v=20261220"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+transformers==5.20.2
+torch
+egyptian-arabizi-franco
+fastapi
+uvicorn

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="st.title">الإعدادات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261220">
+  <link rel="stylesheet" href="auth.css?v=20261220">
+  <script src="prefs.js?v=20261220"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <nav class="site-nav" data-i18n-aria="nav.aria" aria-label="التنقل الرئيسي">
+        <a class="brand" href="index.html" data-i18n="nav.brand">تحليل المشاعر</a>
+        <div class="nav-links">
+          <a class="nav-link" href="login.html" data-i18n="nav.login" hidden>تسجيل الدخول</a>
+          <a class="nav-link primary" href="register.html" data-i18n="nav.register" hidden>إنشاء حساب</a>
+        </div>
+      </nav>
+      <h1 data-i18n="st.title">الإعدادات</h1>
+      <p data-i18n="st.sub">تحكّم في شكل الموقع وخصوصيتك وأمان حسابك.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="form-error" class="error" role="alert" hidden></div>
+    <div id="form-success" class="success" role="status" hidden></div>
+
+    <section class="card auth-card acct-card" aria-labelledby="general-title">
+      <h2 id="general-title" class="auth-title" data-i18n="st.general">عام</h2>
+      <div class="set-row">
+        <label class="set-text" for="lang-select"><strong data-i18n="acc.lang">اللغة</strong></label>
+        <select id="lang-select" class="acct-select compact">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card auth-card acct-card" aria-labelledby="look-title">
+      <h2 id="look-title" class="auth-title" data-i18n="st.appearance">المظهر</h2>
+      <div class="set-row">
+        <span class="set-text" id="font-label"><strong data-i18n="st.fontSize">حجم الخط</strong></span>
+        <div class="seg" id="font-seg" role="group" aria-labelledby="font-label">
+          <button type="button" data-size="sm" data-i18n="st.fontSm">صغير</button>
+          <button type="button" data-size="md" data-i18n="st.fontMd">عادي</button>
+          <button type="button" data-size="lg" data-i18n="st.fontLg">كبير</button>
+        </div>
+      </div>
+      <label class="set-row" for="face-switch">
+        <span class="set-text"><strong data-i18n="st.face">الوش ثلاثي الأبعاد</strong><small data-i18n="st.faceHint">اعرض الوش المتحرك في صفحة التحليل.</small></span>
+        <input id="face-switch" type="checkbox" role="switch" class="switch">
+      </label>
+      <label class="set-row" for="motion-switch">
+        <span class="set-text"><strong data-i18n="st.motion">تقليل الحركة</strong><small data-i18n="st.motionHint">وقّف الأنيميشن والتأثيرات.</small></span>
+        <input id="motion-switch" type="checkbox" role="switch" class="switch">
+      </label>
+    </section>
+
+    <section class="card auth-card acct-card" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" class="auth-title" data-i18n="st.privacy">الخصوصية والسجل</h2>
+      <label class="set-row" for="history-switch">
+        <span class="set-text"><strong data-i18n="st.saveHistory">احفظ تحليلاتي</strong><small data-i18n="st.saveHistoryHint">الجمل اللي بتحللها بتظهر في صفحة آخر التحليلات.</small></span>
+        <input id="history-switch" type="checkbox" role="switch" class="switch">
+      </label>
+      <div class="set-row">
+        <span class="set-text"><strong data-i18n="st.clearHistory">امسح السجل</strong><small data-i18n="st.clearHistoryHint">امسح كل التحليلات المحفوظة.</small></span>
+        <button type="button" id="clear-history" class="ghost danger" data-i18n="st.clearHistory">امسح السجل</button>
+      </div>
+    </section>
+
+    <section class="card auth-card acct-card" aria-labelledby="sec-title">
+      <h2 id="sec-title" class="auth-title" data-i18n="st.security">الأمان</h2>
+      <div class="set-row">
+        <span class="set-text"><strong data-i18n="st.changePw">تغيير الباسورد</strong><small data-i18n="st.changePwHint">من صفحة البروفايل.</small></span>
+        <a class="ghost as-link" href="account.html#change-password" data-i18n="st.open">افتح</a>
+      </div>
+      <div class="set-row">
+        <span class="set-text"><strong data-i18n="st.logoutAll">اخرج من كل الأجهزة</strong><small data-i18n="st.logoutAllHint">هتفضل داخل هنا، وباقي الأجهزة هتتسجّل خروج.</small></span>
+        <button type="button" id="logout-all" class="ghost" data-i18n="st.logoutAll">اخرج من كل الأجهزة</button>
+      </div>
+    </section>
+
+    <section class="card auth-card acct-card danger-zone" aria-labelledby="danger-title">
+      <h2 id="danger-title" class="auth-title" data-i18n="st.danger">منطقة خطرة</h2>
+      <div class="set-row">
+        <span class="set-text"><strong data-i18n="st.delete">امسح الحساب</strong><small data-i18n="st.deleteHint">الحساب وكل تحليلاتك هيتمسحوا نهائي.</small></span>
+        <button type="button" id="delete-account" class="ghost danger" data-i18n="st.delete">امسح الحساب</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="i18n.js?v=20261220"></script>
+  <script src="notify.js?v=20261220"></script>
+  <script src="auth.js?v=20261220"></script>
+  <script src="acct.js?v=20261220"></script>
+  <script src="ui.js?v=20261220"></script>
+  <script src="settings.js?v=20261220"></script>
+  <script src="nav.js?v=20261220"></script>
+</body>
+</html>

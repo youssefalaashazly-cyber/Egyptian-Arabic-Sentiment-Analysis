@@ -34,10 +34,23 @@ Measured on `saved_best_model/` (MARBERTv2 fine-tuned via `train_compare.py`) ov
 
 `app.py` launches a Gradio interface that loads `./saved_best_model` if present locally, or falls back to [`shazly1/egyptian-arabic-sentiment-marbertv2`](https://huggingface.co/shazly1/egyptian-arabic-sentiment-marbertv2) on Hugging Face Hub (or `MODEL_ID` if set).
 
+Model checkpoints are intentionally not stored in this GitHub repository because each weights file is over 600 MB. The sentiment model downloads from Hugging Face when no local `saved_best_model/` is present. The optional sarcasm model is loaded only when `saved_sarcasm_model/` is supplied locally.
+
 ```bash
 pip install -r requirements-app.txt
 python app.py
 ```
+
+## Run the Full Web App
+
+The FastAPI server serves the sentiment API, authentication, account pages, and the full web interface.
+
+```bash
+pip install -r requirements-web.txt
+uvicorn server:app --host 127.0.0.1 --port 8000
+```
+
+Then open `http://127.0.0.1:8000`. API health is available at `http://127.0.0.1:8000/api/health`.
 
 For quick CLI testing with the same model:
 
@@ -82,3 +95,14 @@ pytest
 ## License
 
 Code is licensed under the [MIT License](LICENSE).
+
+## Account pages (profile, recent, settings)
+
+| Page | What it does |
+| --- | --- |
+| `web/account.html` | Profile: photo (resized in the browser), username, change password |
+| `web/history.html` | Recent analyses of the signed-in user, with delete / "analyze again" |
+| `web/settings.html` | Language, text size, 3D face, reduce motion, save history, clear history, log out of all devices, delete account |
+
+The account menu (top right) links to all three. The new API endpoints are listed at the top of `auth_api.py`.
+Old databases are upgraded automatically when the server starts (new `avatar` and `save_history` columns, new `analyses` table).
